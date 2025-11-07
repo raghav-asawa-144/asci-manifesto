@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCI - Our Story | Building Earth's Intelligence Layer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0e27;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #22c55e;
+        }
+
+        /* Story Sections */
+        .story-section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Opening Section */
+        .opening {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 8rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+        }
+
+        .opening h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff, #cbd5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .opening-text {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            color: #cbd5ff;
+            line-height: 1.8;
+        }
+
+        /* Chapter Sections */
+        .chapter {
+            margin-bottom: 6rem;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #9333ea, #22c55e);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .chapter-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #cbd5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-text {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            color: #e2e8ff;
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.1), rgba(34, 197, 94, 0.05));
+            border-left: 4px solid #22c55e;
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .highlight-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #22c55e;
+        }
+
+        /* Data Points */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .data-point {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .data-point:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .data-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ef4444, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .data-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Technology Explanation */
+        .tech-explain {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tech-explain h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        .tech-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .tech-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .tech-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-size: 1.2rem;
+        }
+
+        /* Product Cards */
+        .product-showcase {
+            display: flex;
+            gap: 2rem;
+            margin: 3rem 0;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .product {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            min-width: 320px;
+            flex: 1;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.2);
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #9333ea, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-example {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Roadmap Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 3rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: -3rem;
+            width: 2px;
+            background: linear-gradient(180deg, #9333ea, #22c55e);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #9333ea;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: #22c55e;
+            border: 3px solid #0a0e27;
+            border-radius: 50%;
+        }
+
+        /* Final CTA */
+        .final-statement {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            text-align: center;
+        }
+
+        .final-statement h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .final-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: #ffffff;
+            color: #9333ea;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .story-section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .product-showcase {
+                flex-direction: column;
+            }
+            
+            .product {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <img src="data:image/png;base64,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" alt="ASCI Logo" class="logo-nav">
+            <ul class="nav-links">
+                <li><a href="#challenge">The Challenge</a></li>
+                <li><a href="#solution">Our Solution</a></li>
+                <li><a href="#progress">Progress</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#conviction">Our Conviction</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Opening Section -->
+    <section class="opening">
+        <div class="story-container">
+            <h1>We're Building Earth's<br>Nervous System</h1>
+            <p class="opening-text">
+                Let me tell you a story about a planet in trouble — and the intelligence layer that will save it.
+            </p>
+        </div>
+    </section>
+
+    <!-- The Challenge -->
+    <section id="challenge" class="story-section">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 1: The Challenge</span>
+                <h2 class="chapter-title">A Planet Changing Faster Than We Can Measure</h2>
+                
+                <p class="chapter-text">
+                    Picture this: Right now, as you read these words, 11,000 satellites are circling our planet. They're capturing everything — every flood forming, every pipeline corroding, every glacier retreating. They stream 150 terabytes of data every single day. That's a trillion-pixel diary of Earth's health.
+                </p>
+
+                <p class="chapter-text">
+                    But here's the tragedy: <strong>We use less than 2% of it.</strong>
+                </p>
+
+                <p class="chapter-text">
+                    It's like having a fire alarm that records the smoke but doesn't ring. By the time we realize what's happening, Chennai is underwater. California is burning. A pipeline in Siberia has ruptured. We're not short on warnings — we're drowning in unread data while disasters write their signatures weeks in advance.
+                </p>
+
+                <div class="data-grid">
+                    <div class="data-point">
+                        <div class="data-value">$388B</div>
+                        <div class="data-label">Lost annually to extreme weather</div>
+                    </div>
+                    <div class="data-point">
+                        <div class="data-value">98%</div>
+                        <div class="data-label">Of satellite data goes unused</div>
+                    </div>
+                    <div class="data-point">
+                        <div class="data-value">$380B</div>
+                        <div class="data-label">Insurance protection gap</div>
+                    </div>
+                    <div class="data-point">
+                        <div class="data-value">$133B</div>
+                        <div class="data-label">Oil & Gas pipeline losses</div>
+                    </div>
+                </div>
+
+                <p class="chapter-text">
+                    The Earth has changed more in the past 50 years than in the previous 6,000. Rivers that stayed put for millennia now shift course overnight. Cities that never flooded are suddenly submarine. Traditional risk assessment methods struggle to keep pace with this accelerating change, leaving humanity vulnerable to disasters that could have been predicted.
+                </p>
+
+                <div class="highlight-box">
+                    <h3 class="highlight-title">The Real Cost of Blindness</h3>
+                    <p>Every minute we can't see what's coming costs humanity $730,000. Every hour of warning we miss means 100 more families displaced. This isn't just data — it's lives, livelihoods, and the future of civilization on a changing planet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution -->
+    <section id="solution" class="story-section" style="background: linear-gradient(180deg, #0a0e27, #1a1f3a);">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 2: What We're Building</span>
+                <h2 class="chapter-title">From Prevention, Not Post-Mortems</h2>
+                
+                <p class="chapter-text">
+                    At ASCI — Applied Science Innovations — we asked a simple question: What if Earth had a nervous system? What if our planet could feel a flood forming weeks before it arrives, sense a landslide building before the first rock falls, detect infrastructure stress before the crack appears?
+                </p>
+
+                <p class="chapter-text">
+                    We're not building another dashboard. We're not making prettier maps. <strong>We're creating the intelligence layer that transforms Earth observation from autopsy to prophecy.</strong>
+                </p>
+
+                <div class="tech-explain">
+                    <h3>Our Secret? Physics and AI Are Stronger Together</h3>
+                    <p>
+                        While Silicon Valley chases patterns, we respect laws. Let me explain what makes us different:
+                    </p>
+                    <ul class="tech-list">
+                        <li><strong>Physics-Informed Neural Networks (PINNs):</strong> Imagine an AI that doesn't just see water, but understands how it flows. Our models don't just fit data — they obey conservation laws. Water can't disappear. Mass must be preserved. Energy follows rules. This isn't machine learning; it's machine reasoning.</li>
+                        
+                        <li><strong>Automated InSAR Processing:</strong> Using radar interferometry, we detect ground movement down to millimeters. A bridge sagging 2mm? We see it. A hillside shifting before a landslide? We catch it. This technology was cracked by PhD scholars in microwave engineering — a skillset so rare, only a handful of organizations worldwide can do what we do.</li>
+                        
+                        <li><strong>Ground Truth Validation:</strong> We don't just trust satellites. We've deployed our own IoT sensor networks that validate every prediction. It's the difference between weather forecasting and actually sticking your hand out the window.</li>
+                        
+                        <li><strong>Foundation Model Orchestration:</strong> We leverage the latest from Google's GraphCast and IBM's weather models, but with our proprietary edge — making them 5,760x faster than traditional methods. What used to take days now takes minutes.</li>
+                    </ul>
+                </div>
+
+                <p class="chapter-text">
+                    Think of it this way: If Earth observation satellites are the eyes, weather models are the memory, and ground sensors are the touch — then ASCI is the brain that makes sense of it all.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="story-section">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 3: How Far We've Come</span>
+                <h2 class="chapter-title">From Lab to Life-Saving</h2>
+                
+                <p class="chapter-text">
+                    Eighteen months ago, ASCI was an idea. Today? We're operational, revenue-generating, and preventing disasters.
+                </p>
+
+                <div class="highlight-box">
+                    <h3 class="highlight-title">Our Track Record Speaks</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 1rem;">✓ <strong>100% pilot-to-contract conversion</strong> — Every organization that tests our system becomes a customer</li>
+                        <li style="margin-bottom: 1rem;">✓ <strong>Projected to close $50K ARR in FY25</strong> — Real revenue from enterprise clients who depend on us</li>
+                        <li style="margin-bottom: 1rem;">✓ <strong>100 villages protected</strong> — Our flood analysis now guards communities across 3 districts</li>
+                        <li style="margin-bottom: 1rem;">✓ <strong>89% accuracy in flood extent studies</strong> — Validated against real disasters</li>
+                        <li style="margin-bottom: 1rem;">✓ <strong>10x performance improvement</strong> — What used to take weeks now takes hours</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="story-section" style="background: linear-gradient(180deg, #1a1f3a, #0a0e27);">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 4: Our Products in Action</span>
+                <h2 class="chapter-title">Three Pillars of Planetary Intelligence</h2>
+                
+                <p class="chapter-text">
+                    We've crystallized our technology into three flagship products, each solving a critical piece of the resilience puzzle:
+                </p>
+
+                <div class="product-showcase">
+                    <div class="product">
+                        <h3 class="product-name">NeoSAR Analytics</h3>
+                        <p>Using radar that sees through clouds and darkness, we monitor every bridge, pipeline, and building for microscopic changes that predict failure.</p>
+                        <div class="product-example">
+                            <strong>Real Example:</strong> India's one of the largest energy PSU is using NeoSAR for monitoring integrity of their pipelines that is prone to various risks.
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <h3 class="product-name">FloodIQ</h3>
+                        <p>We simulate water flow at street-level detail, showing where floods will happen, when, how deep, and for how long.</p>
+                        <div class="product-example">
+                            <strong>Real Example:</strong> A global philanthropic foundation deployed FloodIQ across 100 remote villages of UP across Rapti River. Objective is for early dissemination of flood warning.
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <h3 class="product-name">Climatica</h3>
+                        <p>The financial translator for environmental risk. We convert satellite signals into dollar signs, helping banks and insurers price climate risk in real-time.</p>
+                        <div class="product-example">
+                            <strong>Real Example:</strong> A global reinsurance broker is using our rainfall and temperature product modules to help better design parametric insurance products for their clients.
+                        </div>
+                    </div>
+                </div>
+
+                <p class="chapter-text">
+                    Each product is delivered through APIs that integrate seamlessly with existing systems. No rip-and-replace. No massive migrations. Just intelligence, delivered where it's needed, when it's needed.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="story-section">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 5: The Road Ahead</span>
+                <h2 class="chapter-title">From Indian Innovation to Global Infrastructure</h2>
+                
+                <p class="chapter-text">
+                    We're not thinking small. By 2030, ASCI will be the intelligence layer for a resilient planet — the trust layer that helps humanity adapt to accelerating change.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2025: Foundation</div>
+                        <p>Launch production APIs for NeoSAR and FloodIQ. Scale to 10 enterprise clients. Complete sensor network deployment across 3 states. Achieve $200K ARR.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2026: Expansion</div>
+                        <p>Convert pilots to 10+ multi-year contracts. Reach $1M ARR. Cover India's top 10 industrial corridors. Launch Climatica for parametric insurance.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2028: Domination</div>
+                        <p>Expand to Southeast Asia and Middle East. Become the backend for climate-risk underwriting. Partner with global reinsurers. Target $10M ARR.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="story-section" style="background: linear-gradient(180deg, #0a0e27, #1a1f3a);">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 6: The Investment Opportunity</span>
+                <h2 class="chapter-title">$800K to Build the Future</h2>
+                
+                <p class="chapter-text">
+                    We're raising our pre-seed round not because we need to survive — we're already revenue-generating — but because we want to scale faster than the crisis.
+                </p>
+
+                <div class="tech-explain">
+                    <h3>Where Your Investment Goes</h3>
+                    <ul class="tech-list">
+                        <li><strong>40% - R&D Enhancement:</strong> Integrate next-generation satellites launching in 2025. Enhance our physics models with quantum-inspired algorithms. Build real-time processing for sub-minute warnings.</li>
+                        
+                        <li><strong>25% - Infrastructure Scaling:</strong> Deploy edge computing nodes for instant processing. Build redundant systems for 99.99% uptime. Scale our API to handle 1M+ requests daily.</li>
+                        
+                        <li><strong>20% - Commercial Pilots:</strong> Fund proof-of-concepts with Fortune 500 companies. Each pilot costs $50K but converts to $500K+ contracts.</li>
+                        
+                        <li><strong>15% - Team Building:</strong> Hire the PhD-level talent in hydrology, actuarial science, and satellite engineering. The people who can build what others can't even imagine.</li>
+                    </ul>
+                </div>
+
+                <p class="chapter-text">
+                    The market? It's $100 billion by 2030. Climate resilience, infrastructure monitoring, and parametric insurance are converging into the largest opportunity of our generation. And we're not competing for this market — we're creating it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Believe Section -->
+    <section id="conviction" class="story-section">
+        <div class="story-container">
+            <div class="chapter">
+                <span class="chapter-number">Chapter 7: Why You Should Believe</span>
+                <h2 class="chapter-title">Because We've Already Done the Impossible</h2>
+                
+                <p class="chapter-text">
+                    You should believe in us because we're not promising — we're proving. Every day, our systems monitor disasters closely. Every week, we save millions in damages. Every month, we push the boundaries of what's possible.
+                </p>
+
+                <p class="chapter-text">
+                    We're led by Raghav Asawa, an IIT Madras alumnus who spent years mastering the art of making data speak. Our advisors include ex-VPs from leading tech companies and partnerships with premier research institutions.
+                </p>
+
+                <p class="chapter-text">
+                    But more than credentials, we have conviction. We believe that:
+                </p>
+
+                <div class="highlight-box">
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        <strong>Every disaster prevented is a future preserved.</strong><br>
+                        <strong>Every warning delivered is a life saved.</strong><br>
+                        <strong>Every risk predicted is an opportunity to adapt.</strong>
+                    </p>
+                </div>
+
+                <p class="chapter-text">
+                    We're not building ASCI to be another tech company. We're building it to be the most impactful company in geospatial intelligence — the trust layer that stands between humanity and a changing planet.
+                </p>
+
+                <p class="chapter-text" style="font-size: 1.3rem; margin-top: 3rem;">
+                    <strong>This is our unwavering conviction:</strong> In a world where change is the only constant, intelligence is the only insurance. And we will democratize that intelligence, making it accessible from the smallest farmer to the largest corporation, from village administrators to national governments.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-statement">
+        <div class="story-container">
+            <h2>Join Us in Building a Resilient Future</h2>
+            <p class="final-text">
+                Partner with us to transform how organizations understand and respond to environmental risks.
+            </p>
+            <a href="#" class="cta-button">Partner with ASCI</a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.chapter, .data-point, .product, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
